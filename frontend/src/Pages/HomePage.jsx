@@ -24,7 +24,7 @@ const HomePage = () => {
       </section>
 
       {/* Chatbot Preview Section */}
-      <section className="grid md:grid-cols-2 items-center gap-10 px-6 md:px-20 py-16 bg-white">
+      <section className="grid md:grid-c  ols-2 items-center gap-10 px-6 md:px-20 py-16 bg-white">
         <div>
           <h2 className="text-3xl font-bold mb-4 text-gray-900">Powerful AI Tools in One Platform</h2>
           <p className="mb-4 text-gray-700">
