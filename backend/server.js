@@ -236,6 +236,37 @@ app.post("/generate-travel-plan", async (req, res) => {
   }
 });
 
+// Ai Chatbot API
+app.post("/ask-ai", async (req, res) => {
+  try {
+    const { messages } = req.body;
+
+    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+      return res.status(400).json({ error: "Messages array is required" });
+    }
+
+    const chatHistory = messages.map((msg) => ({
+      role: msg.role === "user" ? "user" : "model",
+      parts: [{ text: msg.content }],
+    }));
+
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+
+    const result = await model.generateContent({
+      contents: chatHistory,
+    });
+
+    const text =
+      result?.response?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "Sorry, I couldn't generate a response.";
+
+    res.json({ answer: text });
+  } catch (error) {
+    console.error("❌ Error in /ask-ai:", error); // Log full error
+    res.status(500).json({ error: error.message || "Something went wrong" });
+  }
+});
+
 
 /**
  * Test Route

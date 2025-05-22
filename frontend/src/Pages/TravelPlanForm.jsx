@@ -41,22 +41,21 @@ const TravelPlanForm = () => {
   };
 
   const formatLine = (line, index) => {
-    // Bold line with **text**
     const formattedLine = line.replace(/\*\*(.*?)\*\*/g, (_, match) => `<strong>${match}</strong>`);
 
     if (line.startsWith("*")) {
       return (
         <li
           key={index}
-          className="text-base text-gray-800 flex items-start gap-2 leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: `<span class="text-green-600">•</span> ${formattedLine.slice(1).trim()}` }}
+          className="text-base text-slate-700 flex items-start gap-2 leading-relaxed"
+          dangerouslySetInnerHTML={{ __html: `<span class="text-emerald-500">•</span> ${formattedLine.slice(1).trim()}` }}
         />
       );
     } else {
       return (
         <p
           key={index}
-          className="text-base text-gray-700"
+          className="text-base text-slate-600"
           dangerouslySetInnerHTML={{ __html: formattedLine }}
         />
       );
@@ -64,19 +63,24 @@ const TravelPlanForm = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto mt-10 p-8 bg-white shadow-2xl rounded-xl">
-      <h2 className="text-3xl font-bold text-center text-green-700 mb-6">✈️ Travel Plan Generator</h2>
-      <form className="space-y-5" onSubmit={handleSubmit}>
+    <div className="max-w-2xl mx-auto mt-12 p-10 bg-gradient-to-br from-[#fdfcfb] to-[#e2d1c3] shadow-2xl rounded-3xl">
+      <h2 className="text-4xl font-extrabold text-center text-emerald-700 mb-8 ">
+        ✈️ Travel Plan Generator
+      </h2>
+      <form className="space-y-6" onSubmit={handleSubmit}>
         {["destination", "budget", "people", "days", "interests"].map((field) => (
           <div key={field}>
-            <label htmlFor={field} className="block text-base font-medium text-gray-700 capitalize">
+            <label
+              htmlFor={field}
+              className="block text-lg font-medium text-slate-800 capitalize"
+            >
               {field}
             </label>
             <input
               type="text"
               id={field}
               placeholder={`Enter ${field}`}
-              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-400 text-base"
+              className="w-full px-4 py-2 mt-1 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white text-base transition-shadow duration-200 placeholder-gray-500 text-gray-800"
               value={formData[field]}
               onChange={handleChange}
               required
@@ -85,7 +89,7 @@ const TravelPlanForm = () => {
         ))}
         <button
           type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-md text-lg transition"
+          className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl text-lg shadow-md transition-all duration-200"
         >
           {loading ? "Generating..." : "Generate Plan"}
         </button>
@@ -94,9 +98,11 @@ const TravelPlanForm = () => {
       {error && <p className="text-red-500 mt-6 text-center">{error}</p>}
 
       {plan && (
-        <div className="mt-10 bg-gray-100 p-6 rounded-lg shadow-inner border border-gray-200">
-          <h3 className="text-2xl font-semibold text-green-800 mb-4 text-center">📍 Your Travel Plan</h3>
-          <ul className="list-none space-y-2">
+        <div className="mt-10 bg-white p-6 rounded-xl shadow-inner border border-slate-200">
+          <h3 className="text-2xl font-semibold text-emerald-700 mb-4 text-center">
+            📍 Your Travel Plan
+          </h3>
+          <ul className="list-none space-y-3">
             {plan.split("\n").map((line, index) =>
               line.trim() ? formatLine(line, index) : null
             )}

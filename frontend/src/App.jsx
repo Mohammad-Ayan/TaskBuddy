@@ -9,11 +9,13 @@ import TranslateForm from "./Pages/TranslateForm";
 import TravelForm from "./Pages/TravelPlanForm";
 import ArticleForm from "./Pages/ArticleForm"; 
 import "./App.css";
+import AIChatForm from "./Pages/AIChatForm";
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-green-700 flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen w-full flex flex-col items-center justify-center p-0 m-0">
+
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/email" element={<EmailForm />} />
@@ -22,6 +24,7 @@ function App() {
           <Route path="/translate" element={<TranslateForm />} />
           <Route path="/travel" element={<TravelForm />} />
           <Route path="/article" element={<ArticleForm />} />
+          <Route path="/ask-ai" element={<AIChatForm />} />
         </Routes>
       </div>
     </Router>

@@ -53,7 +53,7 @@ const TranslateForm = () => {
             id="text"
             rows="4"
             placeholder="Enter your text here..."
-            className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900"
+            className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
             value={formData.text}
             onChange={handleChange}
             required
@@ -68,7 +68,7 @@ const TranslateForm = () => {
             <input
               id="fromLang"
               placeholder="e.g. English"
-              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900"
+              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
               value={formData.fromLang}
               onChange={handleChange}
               required
@@ -82,7 +82,7 @@ const TranslateForm = () => {
             <input
               id="toLang"
               placeholder="e.g. Spanish"
-              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900"
+              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
               value={formData.toLang}
               onChange={handleChange}
               required
@@ -92,7 +92,7 @@ const TranslateForm = () => {
 
         <button
           type="submit"
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-4 rounded-lg font-semibold transition-all duration-200"
+          className="w-full bg-indigo-600 hover:bg-indigo-700 py-3 px-4 rounded-lg font-semibold transition-all duration-200 placeholder-gray-500 text-gray-800"
         >
           {loading ? "Translating..." : "Translate"}
         </button>
