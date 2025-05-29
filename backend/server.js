@@ -76,7 +76,7 @@ app.post("/search-books", async (req, res) => {
     // ✅ Remove Markdown backticks and extract valid JSON
     responseText = responseText.replace(/```json|```/g, "").trim();
 
-   
+  
     let books;
     try {
       books = JSON.parse(responseText);
