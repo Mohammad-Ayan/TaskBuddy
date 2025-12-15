@@ -46,7 +46,7 @@ const HeroSection = () => {
 
       {/* Foreground content */}
       <div className="relative z-20 flex flex-col md:flex-row items-center justify-between gap-10">
-        
+
         {/* Left Content */}
         <div className="text-center md:text-left max-w-xl">
           <h1 className="text-4xl md:text-6xl font-bold mb-4 text-gray-900">
@@ -56,17 +56,29 @@ const HeroSection = () => {
             One Platform, Endless Possibilities. <span className="font-semibold">AIToolkit</span> brings you powerful AI tools for writing, planning, recommending, and more.
           </p>
           <div className="flex justify-center md:justify-start gap-4 mt-6">
-            <button className="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-blue-700 transition">
-              Try for Free
-            </button>
-            <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-xl hover:bg-blue-50 transition">
+            <button className="
+    px-6 py-3 rounded-xl
+    bg-indigo-600 text-white font-medium
+    shadow-lg hover:shadow-xl
+    hover:bg-indigo-700
+    transition active:scale-95
+  ">
+    Try for Free
+  </button>
+            <button className="
+    px-6 py-3 rounded-xl
+    bg-gray-100 text-gray-900 font-medium
+    border border-gray-200
+    hover:bg-gray-50
+    transition
+  ">
               Watch Demo
             </button>
           </div>
         </div>
 
         {/* Right Chat Box */}
-        <div className="bg-white shadow-xl rounded-2xl w-full md:w-[440px] h-[460px] p-4 flex flex-col border border-gray-200">
+        <div className="bg-white shadow-xl rounded-2xl mt-6 w-full md:w-[440px] h-[460px] p-4 flex flex-col border border-gray-200">
           <div className="text-indigo-600 font-semibold mb-3.5">AI Assistant</div>
 
           {/* Messages */}
@@ -74,9 +86,8 @@ const HeroSection = () => {
             {messages.map((msg, i) => (
               <div
                 key={i}
-                className={`flex items-start gap-2 ${
-                  msg.from === "bot" ? "justify-start" : "justify-end"
-                }`}
+                className={`flex items-start gap-2 ${msg.from === "bot" ? "justify-start" : "justify-end"
+                  }`}
               >
                 {msg.from === "bot" && (
                   <img
@@ -86,11 +97,10 @@ const HeroSection = () => {
                   />
                 )}
                 <div
-                  className={`p-3 text-sm rounded-xl max-w-[80%] ${
-                    msg.from === "bot"
+                  className={`p-3 text-sm rounded-xl max-w-[80%] ${msg.from === "bot"
                       ? "bg-gray-100 text-gray-800"
                       : "bg-blue-100 text-gray-900"
-                  }`}
+                    }`}
                 >
                   {msg.text}
                 </div>

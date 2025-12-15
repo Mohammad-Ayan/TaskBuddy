@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const AIChatForm = () => {
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([
+    {
+      role: "ai",
+      content: "Hi! 👋 I’m your TaskBuddy AI. How can I help you today?",
+    },
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const messagesEndRef = useRef(null);
+
+  // Auto-scroll to bottom
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -14,9 +25,9 @@ const AIChatForm = () => {
     const newMessages = [...messages, userMessage];
 
     setMessages(newMessages);
+    setInput("");
     setLoading(true);
     setError("");
-    setInput("");
 
     try {
       const res = await fetch("http://localhost:5000/ask-ai", {
@@ -28,69 +39,105 @@ const AIChatForm = () => {
       const data = await res.json();
 
       if (data.answer) {
-        const aiMessage = { role: "ai", content: data.answer };
-        setMessages((prev) => [...prev, aiMessage]);
+        setMessages((prev) => [
+          ...prev,
+          { role: "ai", content: data.answer },
+        ]);
       } else {
         throw new Error("Invalid AI response");
       }
     } catch (err) {
-      setError(err.message);
+      setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="max-w-2xl mx-auto mt-16 bg-white rounded-2xl shadow-xl border border-gray-200">
-      <div className="text-center px-6 py-8 bg-gradient-to-b from-purple-50 to-white rounded-t-2xl">
-        <p className="text-sm text-purple-500 font-medium">AI Chat Support</p>
-        <h1 className="text-2xl md:text-3xl font-bold text-purple-700 mt-1">
-          Hi! I’m your TaskBuddy Assistant
-        </h1>
-        <p className="text-gray-500 mt-2 text-sm md:text-base">
-          Ask me anything about tasks, emails, planning, recommendations, or let me guide you to the right tool!
-        </p>
-      </div>
+    <div className="w-full flex justify-center px-4 py-16">
+      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
+        {/* Header */}
+        <div className="px-6 py-5 bg-gradient-to-r from-indigo-50 to-purple-50 border-b">
+          <h1 className="text-xl md:text-2xl font-semibold text-gray-900">
+            🤖 TaskBuddy AI
+          </h1>
+          <p className="text-sm text-gray-600 mt-1">
+            Ask anything — planning, writing, travel, ideas, or productivity.
+          </p>
+        </div>
 
-      <div className="px-6 py-4 h-80 overflow-y-auto bg-gray-50 border-t border-b border-gray-200">
-        {messages.map((msg, idx) => (
-          <div
-            key={idx}
-            className={`mb-3 px-4 py-3 rounded-xl text-sm max-w-xs ${
-              msg.role === "user"
-                ? "ml-auto bg-purple-100 text-right text-purple-800"
-                : "mr-auto bg-blue-50 text-left text-blue-800"
-            }`}
+        {/* Messages */}
+        <div className="h-[340px] overflow-y-auto px-6 py-6 bg-gray-50 space-y-4">
+          {messages.map((msg, idx) => (
+            <div
+              key={idx}
+              className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"
+                }`}
+            >
+              <div
+                className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm
+               break-words whitespace-pre-wrap
+               ${msg.role === "user"
+                    ? "bg-indigo-600 text-white rounded-br-md"
+                    : "bg-white text-gray-800 rounded-bl-md border"
+                  }
+                `}
+              >
+
+                {msg.content}
+              </div>
+            </div>
+          ))}
+
+          {loading && (
+            <div className="flex justify-start">
+              <div className="bg-white border rounded-2xl px-4 py-2 text-sm text-gray-500 shadow-sm">
+                TaskBuddy is typing…
+              </div>
+            </div>
+          )}
+
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input */}
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-3 px-4 py-4 border-t bg-white"
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Type your message here…"
+            className="
+              flex-1 px-4 py-3 rounded-full text-sm
+              border border-gray-300
+              focus:outline-none focus:ring-2 focus:ring-indigo-500
+            "
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim()}
+            className="
+            px-6 py-3 rounded-full
+           bg-indigo-600 text-white text-sm font-medium
+           hover:bg-indigo-700
+             disabled:opacity-40
+             transition active:scale-95
+            "
           >
-            <span className="block font-semibold mb-1">{msg.role === "user" ? "You" : "Buddy"}</span>
-            {msg.content}
-          </div>
-        ))}
-        {loading && (
-          <p className="text-center text-sm text-gray-400">Buddy is typing...</p>
+            Send
+          </button>
+
+        </form>
+
+        {error && (
+          <p className="text-center text-sm text-red-500 py-2">
+            {error}
+          </p>
         )}
       </div>
-
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 px-6 py-4 bg-white rounded-b-2xl">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
-          className="flex-grow px-4 py-2 text-sm border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500"
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium transition"
-        >
-          Send
-        </button>
-      </form>
-
-      {error && (
-        <p className="text-center text-red-500 text-sm mt-2">{error}</p>
-      )}
     </div>
   );
 };

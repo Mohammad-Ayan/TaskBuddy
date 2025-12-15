@@ -21,13 +21,22 @@ const tools = [
     linkColor: "text-teal-700",
   },
   {
-    name: "Movie & Book Finder",
-    description: "Discover your next favorite movie or book with personalized recommendations based on your tastes.",
+    name: "Movie",
+    description: "Discover your next favorite movie with personalized recommendations based on your tastes.",
     path: "/movies",
-    icon: "/assets/book.png",
+    icon: "/assets/movie.png",
     cta: "Get Recommendations",
     color: "bg-pink-100",
     linkColor: "text-pink-700",
+  },
+  {
+    name: "Book",
+    description: "Find books tailored to your interests with AI-powered recommendations across genres and authors.",
+    path: "/books",
+    icon: "/assets/book.png",
+    cta: "Find Books",
+    color: "bg-indigo-100",
+    linkColor: "text-indigo-700",
   },
   {
     name: "AI Chatbot",
@@ -78,21 +87,27 @@ const tools = [
 
 const FeatureBoxes = () => {
   return (
-    <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20 px-6 md:px-20">
-      <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">Powerful AI Tools in One Platform</h2>
-      <p className="text-center max-w-2xl mx-auto text-gray-700 mb-12 text-lg">
+    <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16 px-4 sm:px-6 lg:px-20">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4 text-gray-900">
+        Powerful AI Tools in One Platform
+      </h2>
+      <p className="text-center max-w-2xl mx-auto text-gray-700 mb-12 text-base sm:text-lg">
         Discover a suite of AI-powered tools designed to make your life easier and more productive.
       </p>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {tools.map(({ name, description, path, icon, cta, color, linkColor }) => (
           <div
             key={name}
-            className={`${color} p-6 rounded-2xl shadow-md border border-transparent hover:shadow-lg transition-transform hover:scale-[1.02] text-left`}
+            className={`${color} p-5 rounded-2xl shadow-md border border-transparent hover:shadow-lg transition-transform hover:scale-[1.02] text-left`}
           >
             <div className="flex items-start gap-4 mb-4">
-              <div className="w-20 h-18 rounded-xl  items-center justify-center">
-                <img src={icon} alt={`${name} icon`} className="w-20 h-18 object-contain" />
+              <div className="flex-shrink-0">
+                <img
+                  src={icon}
+                  alt={`${name} icon`}
+                  className="w-14 h-14 object-contain"
+                />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">{name}</h3>

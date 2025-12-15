@@ -6,7 +6,6 @@ const BookForm = () => {
     location: "",
     otherInfo: "",
   });
-
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -31,8 +30,6 @@ const BookForm = () => {
       if (!response.ok) throw new Error("Failed to fetch books");
 
       const data = await response.json();
-
-      // ✅ Correct: Directly setting the books array
       if (Array.isArray(data.books)) {
         setBooks(data.books);
       } else {
@@ -46,80 +43,127 @@ const BookForm = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-lg">
-      <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">
-        Can't Decide? Let Buddy Be Your Book Genie!
+    <div className="max-w-7xl mx-auto px-6 py-16">
+      <h2 className="text-4xl font-bold text-center text-indigo-700 mb-12">
+        📚 AI Book Finder
       </h2>
 
-      <form className="space-y-6" onSubmit={handleSearch}>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label htmlFor="bookType" className="block text-sm font-medium text-gray-700">
-              Book Type
-            </label>
-            <input
-              type="text"
-              id="bookType"
-              placeholder="Enter book type (e.g., Novel, Comics)"
-              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              value={formData.bookType}
-              onChange={handleChange}
-              required
-            />
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        {/* LEFT: INPUT (NO SCROLL) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8">
+          <h3 className="text-2xl font-semibold text-gray-800 mb-6">
+            What are you looking for?
+          </h3>
 
-          <div>
-            <label htmlFor="location" className="block text-sm font-medium text-gray-700">
-              Location
-            </label>
-            <input
-              type="text"
-              id="location"
-              placeholder="Enter book location"
-              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              value={formData.location}
-              onChange={handleChange}
-            />
-          </div>
+          <form onSubmit={handleSearch} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Book Type
+              </label>
+              <input
+                id="bookType"
+                value={formData.bookType}
+                onChange={handleChange}
+                placeholder="e.g. Fiction, Comics, Self-Help"
+                required
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="otherInfo" className="block text-sm font-medium text-gray-700">
-              Other Info
-            </label>
-            <input
-              type="text"
-              id="otherInfo"
-              placeholder="Enter other information about the book"
-              className="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              value={formData.otherInfo}
-              onChange={handleChange}
-            />
-          </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Location (optional)
+              </label>
+              <input
+                id="location"
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="e.g. India, USA, Online"
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Additional Preferences <span className="text-gray-400">(optional)</span>
+              </label>
+              <input
+                id="otherInfo"
+                value={formData.otherInfo}
+                onChange={handleChange}
+                placeholder="Themes, age group, mood, etc."
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700
+                text-white font-semibold py-3 rounded-xl shadow
+                transition active:scale-95"
+            >
+              {loading ? "Searching…" : "Find Books"}
+            </button>
+          </form>
+
+          {error && (
+            <p className="text-red-500 text-sm mt-4 text-center">{error}</p>
+          )}
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-md transition duration-300 text-lg"
-          disabled={loading}
-        >
-          {loading ? "Searching..." : "Search Books"}
-        </button>
-      </form>
+        {/* RIGHT: RESULTS (ONLY THIS SCROLLS) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8 h-[520px] flex flex-col">
+          <h3 className="text-2xl font-semibold text-indigo-700 mb-4">
+            📖 Recommended Books
+          </h3>
 
-      {error && <p className="text-red-500 text-center mt-4">{error}</p>}
+          <div className="flex-1 overflow-y-auto pr-2">
+            {!books.length && !loading && (
+              <p className="text-gray-400 text-sm">
+                Your personalized book recommendations will appear here.
+              </p>
+            )}
 
-      {books.length > 0 && (
-        <div className="mt-6 p-4 bg-gray-100 rounded-lg">
-          <h3 className="text-lg font-semibold">Search Results:</h3>
-          <ul className="mt-2 space-y-2">
-            {books.map((book, index) => (
-              <li key={index} className="border p-2 rounded bg-white shadow">
-                <strong>{book.title}</strong> by {book.author} ({book.genre}) - {book.location}
-              </li>
-            ))}
-          </ul>
+            {loading && (
+              <p className="text-gray-400 animate-pulse">
+                Finding great reads for you…
+              </p>
+            )}
+
+            {books.length > 0 && (
+              <div className="space-y-4">
+                {books.map((book, index) => (
+                  <div
+                    key={index}
+                    className="border rounded-2xl p-4 hover:shadow-md transition"
+                  >
+                    <h4 className="font-semibold text-gray-900">
+                      {book.title}
+                    </h4>
+                    <p className="text-sm text-gray-600 mt-1">
+                      by <span className="font-medium">{book.author}</span>
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                      <span className="px-2 py-1 bg-indigo-50 text-indigo-600 rounded-full">
+                        {book.genre}
+                      </span>
+                      {book.location && (
+                        <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                          {book.location}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };

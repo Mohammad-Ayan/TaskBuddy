@@ -23,8 +23,12 @@ const MovieForm = () => {
     setMovies([]);
 
     const formattedData = {
-      genres: formData.genre ? formData.genre.split(",").map((g) => g.trim()) : [],
-      countries: formData.country ? formData.country.split(",").map((c) => c.trim()) : [],
+      genres: formData.genre
+        ? formData.genre.split(",").map((g) => g.trim())
+        : [],
+      countries: formData.country
+        ? formData.country.split(",").map((c) => c.trim())
+        : [],
       actor: formData.actor,
       otherInfo: formData.otherInfo,
     };
@@ -52,109 +56,168 @@ const MovieForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f2f0ff] to-[#e9e3ff] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-3xl bg-white shadow-xl rounded-2xl p-8">
-        <div className="mb-6 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-purple-700 flex items-center justify-center gap-2">
-            🎬 Movie Recommender
-          </h1>
-          <p className="text-gray-600 mt-2 text-sm sm:text-base">
-            Enter your preferences to get personalized movie suggestions.
-          </p>
-        </div>
+    <div className="max-w-7xl mx-auto px-6 py-16">
+      <h1 className="text-3xl font-bold text-center text-purple-700 mb-12">
+        🎬 AI Movie Recommender
+      </h1>
 
-        <form onSubmit={handleSearch} className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        {/* LEFT: INPUT (NO SCROLL) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8">
+          <h2 className="text-2xl font-semibold text-gray-800 mb-6">
+            Your Preferences
+          </h2>
+
+          <form onSubmit={handleSearch} className="space-y-5">
             <div>
-              <label htmlFor="genre" className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-gray-700">
                 Genre <span className="text-red-500">*</span>
               </label>
               <input
-                type="text"
                 id="genre"
-                placeholder="e.g., Action, Comedy"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-500 text-gray-800"
                 value={formData.genre}
                 onChange={handleChange}
+                placeholder="Action, Comedy, Thriller"
                 required
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="country" className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-gray-700">
                 Country (optional)
               </label>
               <input
-                type="text"
                 id="country"
-                placeholder="e.g., USA, India"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-500 text-gray-800"
                 value={formData.country}
                 onChange={handleChange}
+                placeholder="USA, India, Korea"
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="actor" className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-gray-700">
                 Actor (optional)
               </label>
               <input
-                type="text"
                 id="actor"
-                placeholder="e.g., Tom Hanks"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-500 text-gray-800"
                 value={formData.actor}
                 onChange={handleChange}
+                placeholder="Tom Hanks, SRK"
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                  focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
-          </div>
 
-          <div>
-            <label htmlFor="otherInfo" className="block text-sm font-medium text-gray-700">
-              Other Info (optional)
-            </label>
-            <textarea
-              id="otherInfo"
-              placeholder="e.g., Based on true story, family-friendly"
-              rows="3"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-500 text-gray-800"
-              value={formData.otherInfo}
-              onChange={handleChange}
-            />
-          </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Additional Preferences
+              </label>
+              <textarea
+                id="otherInfo"
+                value={formData.otherInfo}
+                onChange={handleChange}
+                rows="3"
+                placeholder="Family-friendly, based on true story, etc."
+                className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300 resize-none
+                  focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              />
+            </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <button
-              type="submit"
-              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-6 rounded-lg transition"
-              disabled={loading}
-            >
-              {loading ? "Searching..." : "🎥 Get Recommendations"}
-            </button>
-            <button
-              type="reset"
-              onClick={() => setFormData({ genre: "", country: "", actor: "", otherInfo: "" })}
-              className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-6 rounded-lg transition"
-            >
-              ❌ Clear
-            </button>
-          </div>
-        </form>
+            <div className="flex gap-4 pt-3">
+              <button
+  type="submit"
+  disabled={loading}
+  className="
+    flex-1
+    bg-purple-600 hover:bg-purple-700
+    text-white font-semibold
+    text-sm sm:text-base
+    px-4 sm:px-6
+    py-2.5 sm:py-3
+    rounded-xl
+    shadow
+    transition
+    active:scale-95
+    disabled:opacity-60
+    whitespace-nowrap
+  "
+>
+  {loading ? "Searching…" : "Get Recommendations"}
+</button>
 
-        {error && <p className="text-red-500 text-center mt-4">{error}</p>}
 
-        {movies.length > 0 && (
-          <div className="mt-8 bg-gray-50 p-4 rounded-lg border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-800">Recommended Movies:</h3>
-            <ul className="mt-3 space-y-3">
-              {movies.map((movie, index) => (
-                <li key={index} className="bg-white text-gray-800 rounded-lg p-3 shadow">
-                  <strong>{movie.title}</strong> ({movie.year}) – {movie.genre}
-                </li>
-              ))}
-            </ul>
+              <button
+                type="button"
+                onClick={() =>
+                  setFormData({
+                    genre: "",
+                    country: "",
+                    actor: "",
+                    otherInfo: "",
+                  })
+                }
+                className="flex-1 bg-gray-100 hover:bg-gray-200
+                  text-gray-700 font-medium py-3 rounded-xl transition"
+              >
+                Clear
+              </button>
+            </div>
+          </form>
+
+          {error && (
+            <p className="text-red-500 text-sm mt-4 text-center">{error}</p>
+          )}
+        </div>
+
+        {/* RIGHT: RESULTS (ONLY THIS SCROLLS) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8 h-[598px] flex flex-col">
+          <h2 className="text-2xl font-semibold text-purple-700 mb-4">
+            🍿 Recommended Movies
+          </h2>
+
+          <div className="flex-1 overflow-y-auto pr-2">
+            {!movies.length && !loading && (
+              <p className="text-gray-400 text-sm">
+                Your personalized movie recommendations will appear here.
+              </p>
+            )}
+
+            {loading && (
+              <p className="text-gray-400 animate-pulse">
+                Finding movies you’ll love…
+              </p>
+            )}
+
+            {movies.length > 0 && (
+              <div className="space-y-4">
+                {movies.map((movie, index) => (
+                  <div
+                    key={index}
+                    className="border rounded-2xl p-4 hover:shadow-md transition"
+                  >
+                    <h4 className="font-semibold text-gray-900">
+                      {movie.title}
+                    </h4>
+
+                    <p className="text-sm text-gray-600 mt-1">
+                      {movie.genre} • {movie.country}
+                    </p>
+
+                    {movie.actors && (
+                      <p className="text-xs text-gray-500 mt-2">
+                        Cast: {movie.actors}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
