@@ -33,7 +33,7 @@ const TranslateForm = () => {
       }
 
       const data = await response.json();
-      setTranslated(data.translated); 
+      setTranslated(data.translated);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -42,69 +42,118 @@ const TranslateForm = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-12 p-8 bg-white rounded-2xl shadow-lg border border-gray-200">
-      <h2 className="text-3xl font-bold text-center text-indigo-600">AI Translator</h2>
-      <form className="space-y-6 mt-6" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="text" className="block text-sm font-medium text-gray-700 mb-1">
-            Text to Translate
-          </label>
-          <textarea
-            id="text"
-            rows="4"
-            placeholder="Enter your text here..."
-            className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
-            value={formData.text}
-            onChange={handleChange}
-            required
-          />
+    <div className="max-w-7xl mx-auto px-6 py-16">
+      <h1 className="text-3xl font-bold text-center text-indigo-700 mb-8">
+        🌍 AI Translator
+      </h1>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        {/* LEFT: INPUT (NO SCROLL) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8">
+          <h2 className="text-2xl font-semibold text-gray-800 mb-6">
+            Translation Settings
+          </h2>
+
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Text to Translate
+              </label>
+              <textarea
+              
+                id="text"
+                rows="5"
+                value={formData.text}
+                onChange={handleChange}
+                placeholder="Enter text here…"
+                required
+                className="mt-1 w-full text-gray-700 px-4 py-3 rounded-xl border border-gray-300 resize-none
+                  focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  From Language
+                </label>
+                <input
+                  id="fromLang"
+                  value={formData.fromLang}
+                  onChange={handleChange}
+                  placeholder="e.g. English"
+                  required
+                  className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                    focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  To Language
+                </label>
+                <input
+                  id="toLang"
+                  value={formData.toLang}
+                  onChange={handleChange}
+                  placeholder="e.g. Spanish"
+                  required
+                  className="mt-1 w-full px-4 py-2.5 rounded-xl border border-gray-300
+                    focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="
+                w-full bg-indigo-600 hover:bg-indigo-700
+                text-white font-semibold
+                text-sm sm:text-base
+                px-6 py-3
+                rounded-xl shadow
+                transition active:scale-95
+                disabled:opacity-60
+                whitespace-nowrap
+              "
+            >
+              {loading ? "Translating…" : "Translate"}
+            </button>
+          </form>
+
+          {error && (
+            <p className="text-red-500 text-sm mt-4 text-center">{error}</p>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="fromLang" className="block text-sm font-medium text-gray-700 mb-1">
-              From Language
-            </label>
-            <input
-              id="fromLang"
-              placeholder="e.g. English"
-              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
-              value={formData.fromLang}
-              onChange={handleChange}
-              required
-            />
-          </div>
+        {/* RIGHT: OUTPUT (ONLY THIS SCROLLS) */}
+        <div className="bg-white rounded-3xl shadow-lg border p-8 h-[458px] flex flex-col">
+          <h2 className="text-2xl font-semibold text-emerald-700 mb-4">
+            ✅ Translation Result
+          </h2>
 
-          <div>
-            <label htmlFor="toLang" className="block text-sm font-medium text-gray-700 mb-1">
-              To Language
-            </label>
-            <input
-              id="toLang"
-              placeholder="e.g. Spanish"
-              className="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-500 text-gray-800"
-              value={formData.toLang}
-              onChange={handleChange}
-              required
-            />
+          <div className="flex-1 overflow-y-auto pr-2">
+            {!translated && !loading && (
+              <p className="text-gray-400 text-sm">
+                Your translated text will appear here.
+              </p>
+            )}
+
+            {loading && (
+              <p className="text-gray-400 animate-pulse">
+                Translating your text…
+              </p>
+            )}
+
+            {translated && (
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-900 whitespace-pre-wrap leading-relaxed">
+                {translated}
+              </div>
+            )}
           </div>
         </div>
-
-        <button
-          type="submit"
-          className="w-full bg-indigo-600 hover:bg-indigo-700 py-3 px-4 rounded-lg font-semibold transition-all duration-200 placeholder-gray-500 text-gray-800"
-        >
-          {loading ? "Translating..." : "Translate"}
-        </button>
-      </form>
-
-      {error && <p className="text-red-500 mt-4 text-center">{error}</p>}
-
-      {translated && (
-  <div className="mt-6 bg-emerald-50 border border-emerald-300 rounded-lg p-4">
-    <p className="text-emerald-800 text-lg font-medium whitespace-pre-wrap">{translated}</p>
-  </div>
-)}
+      </div>
     </div>
   );
 };
