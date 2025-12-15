@@ -10,7 +10,7 @@ import Footer from "../components/Footer";
 
 const HomePage = () => {
   return (
-    <div className="font-sans text-gray-800">
+    <div className="font-sans text-gray-800 overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <ChatbotPreview />
