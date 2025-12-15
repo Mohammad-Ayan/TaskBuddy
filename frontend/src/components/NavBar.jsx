@@ -1,121 +1,163 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom'; // For routing between pages
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
-    const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsRef = useRef(null);
 
-    const toggleDropdown = () => {
-        setDropdownOpen(!dropdownOpen);
+  // Scroll effect
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handler = (e) => {
+      if (toolsRef.current && !toolsRef.current.contains(e.target)) {
+        setToolsOpen(false);
+      }
     };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
-    const handleScroll = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            window.scrollTo({
-                top: element.offsetTop,
-                behavior: 'smooth',
-            });
-        }
-    };
+  const handleScroll = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
 
-    return (
-        <nav className="flex justify-between items-center pr-4 bg-white text-grey-800">
-            {/* Logo */}
-            <div className="text-2xl font-bold">
-                <img src="/assets/logo.png" alt="Logo" className="h-20 w-auto" />
+    const yOffset = -90;
+    const y =
+      el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+    window.scrollTo({ top: y, behavior: "smooth" });
+    setMenuOpen(false);
+  };
+
+  return (
+   <nav
+  className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
+    ${
+      scrolled
+        ? "bg-white/80 backdrop-blur-xl border-b border-gray-200 text-gray-800"
+        : "bg-white/40 backdrop-blur-md text-gray-600"
+    }
+  `}
+>
+
+
+
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2">
+          <img src="/assets/logo.png" alt="Logo" className="h-24 w-auto" />
+        
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <button onClick={() => handleScroll("how-it-works")} className="nav-link">
+            How it works
+          </button>
+          <button onClick={() => handleScroll("features-boxes")} className="nav-link">
+            Features
+          </button>
+          <button onClick={() => handleScroll("testimonials")} className="nav-link">
+            Testimonials
+          </button>
+
+          {/* Tools Dropdown */}
+          <div className="relative" ref={toolsRef}>
+            <button
+              onClick={() => setToolsOpen((p) => !p)}
+              className="nav-link flex items-center gap-1"
+            >   
+              Tools
+              <span className={`transition ${toolsOpen ? "rotate-180" : ""}`}></span>
+            </button>
+
+            {toolsOpen && (
+              <div className="dropdown-panel">
+                {[
+                  ["Email", "/email"],
+                  ["Article", "/article"],
+                  ["Books", "/books"],
+                  ["Movies", "/movies"],
+                  ["Translate", "/translate"],
+                  ["Travel", "/travel"],
+                  ["AI Chat", "/aichat"],
+                ].map(([label, path]) => (
+                  <Link
+                    key={path}
+                    to={path}
+                    onClick={() => setToolsOpen(false)}
+                    className="dropdown-item"
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Auth */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Link to="/login" className="nav-link">
+            Login
+          </Link>
+          <Link to="/signup" className="primary-btn">
+            Get Started
+          </Link>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button
+          onClick={() => setMenuOpen((p) => !p)}
+          className="lg:hidden text-gray-800 text-2xl focus:outline-none"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="lg:hidden bg-white/90 backdrop-blur-xl border-t">
+          <div className="flex flex-col p-6 gap-5 text-gray-700 font-medium">
+            <button onClick={() => handleScroll("how-it-works")}>How it works</button>
+            <button onClick={() => handleScroll("features-boxes")}>Features</button>
+            <button onClick={() => handleScroll("testimonials")}>Testimonials</button>
+
+            <div className="border-t pt-4 space-y-3">
+              {[
+                ["Email", "/email"],
+                ["Article", "/article"],
+                ["Books", "/books"],
+                ["Movies", "/movies"],
+                ["Translate", "/translate"],
+                ["Travel", "/travel"],
+                ["AI Chat", "/aichat"],
+              ].map(([label, path]) => (
+                <Link key={path} to={path} onClick={() => setMenuOpen(false)}>
+                  {label}
+                </Link>
+              ))}
             </div>
 
-            {/* Dropdown for Tools */}
-            <div className="relative">
-                <button
-                    onClick={toggleDropdown}
-                    className="bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 focus:outline-none"
-                >
-                    Tools
-                </button>
-                {dropdownOpen && (
-                    <div className="absolute bg-gray-700 top-full left-0 w-48 rounded-md shadow-lg">
-                        <Link
-                            to="/email"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Email Form
-                        </Link>
-                        <Link
-                            to="/article"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Article Form
-                        </Link>
-
-                        <Link
-                            to="/books"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Book Form
-                        </Link>
-
-                        <Link
-                            to="/movies"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Movie Form
-                        </Link>
-                        <Link
-                            to="/translate"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Translate Form
-                        </Link>
-                        <Link
-                            to="/travel"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            Travel Form
-                        </Link>
-                        <Link
-                            to="/aichat"
-                            className="block text-white px-4 py-2 hover:bg-gray-600"
-                        >
-                            AI ChatBot
-                        </Link>
-                    </div>
-                )}
+            <div className="pt-4 border-t flex flex-col gap-3">
+              <Link to="/login">Login</Link>
+              <Link to="/signup" className="primary-btn text-center">
+                Get Started
+              </Link>
             </div>
-
-            {/* Scroll Links */}
-            <div className="text-black flex space-x-4">
-                <button
-                    onClick={() => handleScroll('how-it-works')}
-                    className="bg-white hover:text-gray-400 focus:outline-none"
-                >
-                    How it works
-                </button>
-                <button
-                    onClick={() => handleScroll('features-boxes')}
-                    className="bg-white hover:text-gray-400 focus:outline-none"
-                >
-                    Features Boxes
-                </button>
-                <button
-                    onClick={() => handleScroll('how-it-works')}
-                    className="bg-white hover:text-gray-400 focus:outline-none"
-                >
-                    Testimonials
-                </button>
-            </div>
-
-            {/* Auth Buttons */}
-            <div className="flex space-x-4">
-                <button className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-400 focus:outline-none">
-                    Login
-                </button>
-                <button className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-400 focus:outline-none">
-                    Sign Up Free
-                </button>
-            </div>
-        </nav>
-    );
+          </div>
+        </div>
+      )}
+    </nav>
+  );
 };
 
 export default Navbar;

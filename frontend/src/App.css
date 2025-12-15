@@ -40,3 +40,41 @@
 .read-the-docs {
   color: #888;
 }
+
+
+.primary-btn {
+  @apply px-5 py-2 rounded-full bg-indigo-600 text-white
+         hover:bg-indigo-700 shadow-sm hover:shadow-md
+         transition active:scale-95;
+}
+
+.dropdown-panel {
+  @apply absolute right-0 mt-3 w-56 rounded-xl
+         bg-white/90 backdrop-blur-xl shadow-xl
+         border border-gray-100 overflow-hidden;
+}
+
+.dropdown-item {
+  @apply block px-5 py-3 text-sm text-gray-700
+         hover:bg-indigo-50 hover:text-indigo-600
+         transition;
+}
+
+
+.nav-link {
+  @apply px-4 py-2 rounded-full
+         text-base font-semibold
+         bg-transparent
+         text-current
+         hover:text-indigo-600
+         hover:bg-indigo-50
+         transition
+         hover:scale-[1.04]
+         active:scale-95;
+}
+
+
+.nav-link {
+  @apply hover:scale-[1.04] active:scale-95;
+}
+

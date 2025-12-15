@@ -34,65 +34,87 @@ const stats = [
   { label: "Support Available", value: 24 },
 ];
 
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
 const Counter = ({ value, label }) => {
   const [count, setCount] = useState(0);
-  const ref = useRef();
+  const ref = useRef(null);
+  const started = useRef(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          let start = 0;
-          const end = value;
-          const duration = 1000;
-          const step = Math.ceil(end / 60);
-          const counter = setInterval(() => {
-            start += step;
-            if (start >= end) {
-              setCount(end);
-              clearInterval(counter);
-            } else {
-              setCount(start);
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+
+          const start = performance.now();
+          const duration = 1600; // smooth & premium
+
+          const animate = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = easeOutCubic(progress);
+            const current = value * eased;
+
+            setCount(
+              label === "Average Rating"
+                ? Number(current.toFixed(1))
+                : Math.floor(current)
+            );
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
             }
-          }, duration / 60);
+          };
+
+          requestAnimationFrame(animate);
           observer.unobserve(ref.current);
         }
       },
-      { threshold: 1 }
+      { threshold: 0.4 }
     );
 
     observer.observe(ref.current);
-  }, [value]);
+    return () => observer.disconnect();
+  }, [value, label]);
 
   return (
-    <div ref={ref} className="text-center">
-      <h3 className="text-2xl font-bold text-indigo-500">
+    <div
+      ref={ref}
+      className="text-center transform transition-all duration-700 ease-out"
+    >
+      <h3 className="text-3xl md:text-4xl font-extrabold text-indigo-600">
         {label === "Average Rating"
           ? `${count}/5`
           : label === "Support Available"
           ? `${count}/7`
           : `${count.toLocaleString()}+`}
       </h3>
-      <p className="text-sm text-gray-600">{label}</p>
+      <p className="mt-1 text-sm text-gray-600">{label}</p>
     </div>
   );
 };
 
 const Testimonials = () => {
-  useEffect(() => {
-    const container = document.querySelector(".scrollable-testimonials");
-    const onWheel = (e) => {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        container.scrollLeft += e.deltaY;
-      }
-    };
-    container.addEventListener("wheel", onWheel);
-    return () => container.removeEventListener("wheel", onWheel);
-  }, []);
+ useEffect(() => {
+  const container = document.querySelector(".scrollable-testimonials");
+  if (!container) return;
+
+  const onWheel = (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      container.scrollBy({
+        left: e.deltaY,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  container.addEventListener("wheel", onWheel, { passive: true });
+  return () => container.removeEventListener("wheel", onWheel);
+}, []);
+
 
   return (
-    <section className="bg-indigo-50 py-20 px-6 md:px-20">
+    <section className="bg-indigo-50 py-20 px-6 md:px-20 scroll-smooth">
       <h2 className="text-3xl font-bold text-center mb-2 text-gray-900">What Our Users Say</h2>
       <p className="text-center text-gray-600 mb-12">
         Join thousands of satisfied users who are transforming their workflow with AIToolkit.
@@ -102,8 +124,13 @@ const Testimonials = () => {
         {testimonials.map(({ name, title, comment, image, rating }, i) => (
           <div
             key={i}
-            className="bg-white min-w-[320px] max-w-md snap-center p-6 rounded-xl shadow hover:shadow-md transition"
-          >
+            className="
+           bg-white min-w-[320px] max-w-md snap-center p-6 rounded-2xl
+              shadow-sm hover:shadow-xl
+              transition-all duration-300 ease-out
+              hover:-translate-y-1
+              "
+ >
             <div className="text-yellow-400 mb-2 text-lg">
               {"★".repeat(Math.floor(rating)) + (rating % 1 !== 0 ? "½" : "")}
             </div>
@@ -138,7 +165,14 @@ const Testimonials = () => {
       </div>
 
       <div className="text-center mt-10">
-        <button className="bg-indigo-600 text-white px-8 py-3 rounded-xl shadow hover:bg-indigo-700 transition">
+        <button className="
+  bg-indigo-600 text-white px-8 py-3 rounded-xl
+  shadow-lg hover:shadow-xl
+  hover:scale-[1.03]
+  active:scale-95
+  transition-all duration-200 ease-out
+">
+
           Start Your Free Trial Today
         </button>
       </div>
